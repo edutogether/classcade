@@ -33,13 +33,13 @@
     "@opentelemetry/core": "^3.1.1",
     "chokidar": "^4.0.3",
     "eslint": {
-      "minimatch": "^11.0.3"
+      "minimatch": "^11.0.16"
     },
     "@eslint/config-array": {
-      "minimatch": "^11.0.3"
+      "minimatch": "^11.0.16"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.3"
+      "minimatch": "^11.0.16"
     }
   },
   "devDependencies": {

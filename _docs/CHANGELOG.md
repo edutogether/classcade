@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-18 — 의존성 보안 갱신 (지시 Bumm 12/18, 팀장 경유)
+
+- `websocket-driver` 0.8.3, `cross-spawn` 7.1.2, `minimatch` 11.0.16(`overrides` 하한 올림), `semver` 6.3.2. `npm audit` 0건. 화면 변경 없음.
+
 ## 2026-12-18 — CI의 firebase-tools 16.0.1 · Java 25 (지시 Bumm 12/18, 팀장 경유)
 
 - `firebase-tools` 15.37.0 → 16.0.1(`deploy.yml` 2곳, `rules:test`), 워크플로 2곳의 Java 21 → 25. 화면 변경 없음. 복구 지점 `classcade-freeze-20261218-pre-fbtools16-ci`.
