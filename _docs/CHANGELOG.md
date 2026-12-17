@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-18 — CI의 firebase-tools 16.0.1 · Java 25 (지시 Bumm 12/18, 팀장 경유)
+
+- `firebase-tools` 15.37.0 → 16.0.1(`deploy.yml` 2곳, `rules:test`), 워크플로 2곳의 Java 21 → 25. 화면 변경 없음. 복구 지점 `classcade-freeze-20261218-pre-fbtools16-ci`.
+
 ## 2026-11-26 — 일반 여정의 Firebase 지연 로딩
 
 - 연결 화면을 열거나 저장된 연결 코드를 폐기할 때만 Firebase 관련 코드를 불러오도록 했다. 일반 모바일 여정과 코드 없는 NBTI 재시작에서는 해당 묶음 다운로드를 피한다.

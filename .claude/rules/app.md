@@ -81,7 +81,7 @@ Chrome(Claude in Chrome)은 대표님 본인 계정이므로 ①대표님이 크
 - 린트: `npm run lint`
 - 로컬 실행: `npm run dev`
 - 빌드: `npm run build`
-- 에뮬레이터(Firestore 규칙 테스트): `npm run rules:test` — JDK 21 필요. 🟠 포트는 `firebase.json`의 `emulators`에 6300~6308로 고정돼 있다(ui 6300·hub 6301·logging 6302·firestore 6303·websocket 6304·auth 6305·functions 6306·storage 6307·database 6308, COMMON_STANDARDS §37 — 여러 앱이 동시에 시험할 때 기본 포트가 겹치지 않게). 시험은 `FIRESTORE_EMULATOR_HOST`에서 주소를 읽으므로 코드에 포트 숫자를 박지 않는다.
+- 에뮬레이터(Firestore 규칙 테스트): `npm run rules:test` — JDK 25 필요. 🟠 포트는 `firebase.json`의 `emulators`에 6300~6308로 고정돼 있다(ui 6300·hub 6301·logging 6302·firestore 6303·websocket 6304·auth 6305·functions 6306·storage 6307·database 6308, COMMON_STANDARDS §37 — 여러 앱이 동시에 시험할 때 기본 포트가 겹치지 않게). 시험은 `FIRESTORE_EMULATOR_HOST`에서 주소를 읽으므로 코드에 포트 숫자를 박지 않는다.
 
 ## 주소를 바꿀 때 반드시 함께 하는 것 (2026-09-09 이전에서 확인)
 
@@ -97,7 +97,7 @@ Chrome(Claude in Chrome)은 대표님 본인 계정이므로 ①대표님이 크
 
 ## 자주 틀리는 것
 - 🟠 **«움직임 줄이기»(`prefers-reduced-motion`) 신호로 연출을 멈추지 않는다**(2026-11-11 Bumm님 결정, 여덟 앱 공통). 원격 접속 등으로 브라우저가 이 신호를 잘못 보고해도 앱은 늘 정상처럼 움직여야 한다 — 이 미디어 쿼리를 CSS·코드에 다시 넣지 않는다(`reducedMotion.test.ts`가 막는다). 애니메이션을 건드리는 확인은 Playwright `emulateMedia({ reducedMotion })`로 **reduce와 no-preference 둘 다**에서 `document.getAnimations()`가 running인지 본다.
-- 🟠 **Firebase CLI(`firebase-tools`)는 `package.json`·잠금 파일에 두지 않는다**(2026-11-01 Bumm님 결정, `_shared/CONVENTIONS.md` §3.7). `deploy.yml` 2곳과 `rules:test` 스크립트가 `npx --yes firebase-tools@15.37.0`로 정확한 판을 박아 부른다 — `@latest`·범위 지정 금지. 판을 올릴 때는 이 3곳의 번호를 사람이 같이 바꾼다(Dependabot이 추적하지 않는다). 이유: 이 CLI가 고친 판이 없는 옛 `minimatch`를 끌고 와 Dependabot 알림이 닫히지 않았고, `minimatch` 11로 덮으면 `fsAsync`·`superstatic`이 깨져 배포가 멈춘다.
+- 🟠 **Firebase CLI(`firebase-tools`)는 `package.json`·잠금 파일에 두지 않는다**(2026-11-01 Bumm님 결정, `_shared/CONVENTIONS.md` §3.7). `deploy.yml` 2곳과 `rules:test` 스크립트가 `npx --yes firebase-tools@16.0.1`로 정확한 판을 박아 부른다 — `@latest`·범위 지정 금지. 판을 올릴 때는 이 3곳의 번호를 사람이 같이 바꾼다(Dependabot이 추적하지 않는다). 이유: 이 CLI가 고친 판이 없는 옛 `minimatch`를 끌고 와 Dependabot 알림이 닫히지 않았고, `minimatch` 11로 덮으면 `fsAsync`·`superstatic`이 깨져 배포가 멈춘다.
 - 🟠 **배포가 필요한 push 전에 팀장에게 «배포 직전 한 줄»을 보내고, 팀장의 «승인» 답을 받은 뒤에 push한다**(2026-10-31 팀장 지시). 보내고 바로 push하지 않는다 — 화면 차이가 0이어도 같다. 답이 올 때까지 상관없는 일만 계속한다.
 
 

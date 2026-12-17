@@ -49,7 +49,7 @@
 - **언제**: `firestore.rules` · 페어링 · `firebase` 의존성을 건드렸을 때, 또는 §8 뒤
 - **시작 전에 읽을 규칙**: `RULES.md` R-8, R-15, R-17
 - **순서**
-  1. JDK 21이 있는지 본다: `java -version` → **확인**: 21
+  1. JDK 25 이상이 있는지 본다: `java -version` → **확인**: 25 이상
   2. `npm run rules:test` → **확인**: `Tests 12 passed (12)`, 로그에 firestore websocket 6304가 찍힌다
 - **끝나면 남길 것**: 없음
 - **막히면**: 포트는 `firebase.json`의 `emulators`(6300~6308)에 고정돼 있다 — **포트를 바꾸지 말고** 점유한 프로세스(`netstat -ano | grep 630`)가 끝나기를 기다렸다 다시 돌린다. 호출 한도 시험이 5초 제한을 넘기면 부하이므로 재실행한다
