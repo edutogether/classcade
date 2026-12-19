@@ -1,5 +1,10 @@
 # CHANGELOG
 
+## 2026-12-19 — 종합감사 만점 복구: 의존성 최신화 · 주석 정정 (지시 Bumm 12/19, 팀장 경유)
+
+- `@sentry/react` 11.18.0 → 11.28.0, `firebase` 13.4.0 → 13.5.1, `vite` 8.4.4, `vitest` 5.1.2, `eslint` 10.17.0, `typescript-eslint` 8.76.0, `jsdom` 31.3.0 외 소폭 갱신. TypeScript는 typescript-eslint 8.76.0의 peer 범위(`<6.1.0`)가 여전히 막아 6.0.3 유지. `npm audit` 0건.
+- `src/entry-prep1.css` 주석이 저장소에 없는 `CLASSCADE-ART-TODO.md`를 가리키던 것을 사실대로 고침(화면 불변).
+
 ## 2026-12-18 — 의존성 보안 갱신 (지시 Bumm 12/18, 팀장 경유)
 
 - `websocket-driver` 0.8.3, `cross-spawn` 7.1.2, `minimatch` 11.0.16(`overrides` 하한 올림), `semver` 6.3.2. `npm audit` 0건. 화면 변경 없음.
