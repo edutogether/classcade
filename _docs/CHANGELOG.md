@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2026-12-20 — 종합감사 만점 복구 배포 · 복구 지점 `classcade-freeze-20261220-audited-100` (지시 Bumm 12/20, 팀장 경유)
+
+- work 가지(의존성 안정 최신판, setup-node 7.2.0, 주석 정정)를 PR #84로 병합 · 배포했다(04cfcc9). CI 전부 성공, 라이브 첫 화면과 연결 코드 제출 정상, 콘솔 오류 0. 점수 10/10. 봇 PR #75 · #77 · #83은 work에서 이미 올렸다고 적고 닫았다.
+
 ## 2026-12-19 — setup-node 7.2.0 · 규칙 시험 기록 (지시 Bumm 12/19, 팀장 경유)
 
 - `actions/setup-node` 7.1.0 → 7.2.0(커밋 해시 `8fccf15` 고정, `deploy.yml` 3곳 · `pr-checks.yml` 1곳). Dependabot PR #77과 같은 내용이다.
