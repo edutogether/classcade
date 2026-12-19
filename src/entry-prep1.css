@@ -158,7 +158,7 @@ body:has(.entry-prep01-stage) { overflow-y: hidden; }
 .entry-prep01-plate__cta:not(:disabled):active .entry-prep01-plate__cta-hover, .entry-prep01-plate__cta:not(:disabled):active .entry-prep01-plate__cta-enabled { opacity: 0; }
 .entry-prep01-plate__cta:focus-visible { outline: 2px solid #f8e7a9; outline-offset: 3px; }
 .entry-prep01-plate .entry-prep__offline { bottom: 4.5%; font-size: clamp(8px, .75vw, 12px); left: 14%; margin: 0; max-width: 38%; position: absolute; }
-/* Nav buttons now render their state as a real art asset (see CLASSCADE-ART-TODO.md) instead of a flat CSS box; the button itself keeps position/size, the image just fills it. */
+/* Nav buttons now render their state as a real art asset instead of a flat CSS box; the button itself keeps position/size, the image just fills it. */
 .entry-nav-img { background: none !important; border: 0 !important; box-shadow: none !important; color: transparent !important; overflow: hidden; padding: 0 !important; }
 .entry-nav-img img { display: block; height: 100%; object-fit: fill; pointer-events: none; width: 100%; }
 /* Clipped and non-interactive: on phones this note overflowed its box and sat on top of
