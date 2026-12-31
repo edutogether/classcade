@@ -50,6 +50,9 @@ jobs:
       - name: Build (compile check)
         run: npm run build
 
+      - name: Check hosting responses (emulator)
+        run: npm run hosting:test
+
   changes:
     # Cheap job: decides whether this push touched anything besides docs/rules text.
     # A plain `paths-ignore` on the workflow trigger would also skip the test job above
@@ -208,7 +211,7 @@ jobs:
           GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase-service-account.json
         run: |
           echo "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS"
-          npx --yes firebase-tools@16.0.1 deploy --only hosting --project classcade-together --non-interactive
+          npx --yes firebase-tools@16.0.1 deploy --only hosting --config firebase.deploy.json --project classcade-together --non-interactive
 
       - name: Remove Firebase service account credentials
         if: always()
@@ -288,6 +291,9 @@ jobs:
           done
           echo "::error::Deployed site failed smoke check at $url (last HTTP status: $status)"
           exit 1
+
+      - name: Check cache headers on the deployed site
+        run: node scripts/check-hosting.mjs https://classcade.edutogether.kr
 
   firestore-rules:
     # Deliberately independent of the hosting deploy above (both only need `test` +
