@@ -104,8 +104,8 @@ jobs:
   deploy:
     needs: [test, changes]
     # Production secrets are only for main: a manual run (workflow_dispatch) of any other branch skips
-    # this job instead of reaching them. `environment: production` is where the secrets and the
-    # "main only" deployment-branch rule live (see .claude/rules/app.md, 2026-10-10).
+    # this job instead of reaching them. The secrets are repository-level, not `production`
+    # environment secrets; this `if` is the guard (see .claude/rules/app.md, 2026-10-10).
     if: github.ref == 'refs/heads/main' && needs.changes.outputs.code_changed == 'true'
     environment: production
     runs-on: ubuntu-latest
@@ -298,8 +298,8 @@ jobs:
     # firestore.rules either.
     needs: [test, changes]
     # Production secrets are only for main: a manual run (workflow_dispatch) of any other branch skips
-    # this job instead of reaching them. `environment: production` is where the secrets and the
-    # "main only" deployment-branch rule live (see .claude/rules/app.md, 2026-10-10).
+    # this job instead of reaching them. The secrets are repository-level, not `production`
+    # environment secrets; this `if` is the guard (see .claude/rules/app.md, 2026-10-10).
     if: github.ref == 'refs/heads/main' && needs.changes.outputs.code_changed == 'true'
     environment: production
     runs-on: ubuntu-latest
