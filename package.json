@@ -9,16 +9,17 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/hosting-config.mjs",
     "lint": "eslint .",
     "test": "vitest run && tsc -b --noEmit",
     "preview": "vite preview",
     "entry:tune:apply": "node scripts/apply-entry-tuning.mjs",
     "rules:test": "npx --yes firebase-tools@16.0.1 emulators:exec --only firestore \"vitest run src/features/pairing/firestore.rules.test.ts\"",
+    "hosting:test": "npx --yes firebase-tools@16.0.1 emulators:exec --only hosting --project demo-classcade --config firebase.deploy.json \"node scripts/check-hosting.mjs\"",
     "measure:assets": "node scripts/measure-assets.mjs"
   },
   "dependencies": {
-    "@sentry/react": "^11.18.0",
+    "@sentry/react": "^11.30.0",
     "firebase": "^13.4.0",
     "qrcode": "^1.5.4",
     "react": "^19.3.1",
@@ -27,19 +28,18 @@
   "overrides": {
     "uuid": "^11.1.1",
     "csv-parse": "^7.0.2",
-    "@grpc/grpc-js": "^1.14.5",
     "qs": "^6.16.0",
     "basic-ftp": "^6.2.3",
     "@opentelemetry/core": "^3.1.1",
     "chokidar": "^4.0.3",
     "eslint": {
-      "minimatch": "^11.0.16"
+      "minimatch": "^11.0.31"
     },
     "@eslint/config-array": {
-      "minimatch": "^11.0.16"
+      "minimatch": "^11.0.31"
     },
     "@typescript-eslint/typescript-estree": {
-      "minimatch": "^11.0.16"
+      "minimatch": "^11.0.31"
     }
   },
   "devDependencies": {
@@ -52,15 +52,15 @@
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
     "eslint": "^10.15.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "eslint-plugin-react-refresh": "^0.5.8",
-    "globals": "^17.14.0",
+    "globals": "^17.15.1",
     "jsdom": "^31.0.1",
     "typescript": "~6.0.3",
-    "typescript-eslint": "^8.73.0",
-    "vite": "^8.3.8",
+    "typescript-eslint": "^8.79.0",
+    "vite": "^8.4.6",
     "vitest": "^5.1.1"
   }
 }

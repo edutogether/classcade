@@ -50,6 +50,9 @@ jobs:
       - name: Build (compile check)
         run: npm run build
 
+      - name: Check hosting responses (emulator)
+        run: npm run hosting:test
+
   changes:
     # Cheap job: decides whether this push touched anything besides docs/rules text.
     # A plain `paths-ignore` on the workflow trigger would also skip the test job above
@@ -104,8 +107,8 @@ jobs:
   deploy:
     needs: [test, changes]
     # Production secrets are only for main: a manual run (workflow_dispatch) of any other branch skips
-    # this job instead of reaching them. `environment: production` is where the secrets and the
-    # "main only" deployment-branch rule live (see .claude/rules/app.md, 2026-10-10).
+    # this job instead of reaching them. The secrets are repository-level, not `production`
+    # environment secrets; this `if` is the guard (see .claude/rules/app.md, 2026-10-10).
     if: github.ref == 'refs/heads/main' && needs.changes.outputs.code_changed == 'true'
     environment: production
     runs-on: ubuntu-latest
@@ -208,7 +211,7 @@ jobs:
           GOOGLE_APPLICATION_CREDENTIALS: ${{ runner.temp }}/firebase-service-account.json
         run: |
           echo "$FIREBASE_SERVICE_ACCOUNT_JSON" > "$GOOGLE_APPLICATION_CREDENTIALS"
-          npx --yes firebase-tools@16.0.1 deploy --only hosting --project classcade-together --non-interactive
+          npx --yes firebase-tools@16.0.1 deploy --only hosting --config firebase.deploy.json --project classcade-together --non-interactive
 
       - name: Remove Firebase service account credentials
         if: always()
@@ -289,6 +292,9 @@ jobs:
           echo "::error::Deployed site failed smoke check at $url (last HTTP status: $status)"
           exit 1
 
+      - name: Check cache headers on the deployed site
+        run: node scripts/check-hosting.mjs https://classcade.edutogether.kr
+
   firestore-rules:
     # Deliberately independent of the hosting deploy above (both only need `test` +
     # `changes` to have passed) — a service-account permission gap deploying rules must
@@ -298,8 +304,8 @@ jobs:
     # firestore.rules either.
     needs: [test, changes]
     # Production secrets are only for main: a manual run (workflow_dispatch) of any other branch skips
-    # this job instead of reaching them. `environment: production` is where the secrets and the
-    # "main only" deployment-branch rule live (see .claude/rules/app.md, 2026-10-10).
+    # this job instead of reaching them. The secrets are repository-level, not `production`
+    # environment secrets; this `if` is the guard (see .claude/rules/app.md, 2026-10-10).
     if: github.ref == 'refs/heads/main' && needs.changes.outputs.code_changed == 'true'
     environment: production
     runs-on: ubuntu-latest
