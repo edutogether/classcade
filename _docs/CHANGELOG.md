@@ -1,5 +1,9 @@
 # CHANGELOG
 
+## 2027-01-01 — 의존성 보안 갱신 · 문구 정정만 다시 배포 (지시 Bumm 1/1, 팀장 전달)
+
+- 아래 되돌림 뒤, 404 · 캐시 설정은 빼고 분기 감사의 의존성 갱신과 처리방침 낱말만 다시 올린다. 호스팅 설정은 `4187e37`과 같다. 배포 뒤 있는 자산의 1년 캐시를 재는 검사(`scripts/check-hosting.mjs`)를 더했다. 404 고침은 `hosting-404` 가지에 남겼다.
+
 ## 2027-01-01 — PR #88 배포 후 되돌림
 
 - `3b829d0` 배포 뒤 라이브에서 있는 `/assets` 파일의 1년 캐시가 빠져(`no-cache`) 병합을 되돌렸다(`b9dc95f`, 라이브 = `4187e37` 트리). 없는 주소 404는 의도대로였다.
@@ -10,9 +14,6 @@
 
 - 개발 도구 `minimatch`의 새 권고(12/30 · 12/31 공개)를 `overrides` 하한 11.0.31로 해소했다. 배포 의존성은 감사 전후 모두 0건이다. `@sentry/react` 11.30.0, `vite` 8.4.6, `typescript-eslint` 8.79.0, `@vitejs/plugin-react` 6.4.0, `globals` 17.15.1로 올렸다. TypeScript는 typescript-eslint peer 범위(`<6.1.0`) 때문에 6.0.3 유지.
 - 처리방침 3절의 경로 개수 표기(«두 가지» → «네 가지»)와 `deploy.yml`의 비밀 위치 주석을 실제에 맞췄다.
-- 없는 `/assets` 주소가 200 HTML + 1년 캐시로 답하던 것을 404 · `no-cache`로 고쳤다. 1년 캐시는 빌드가 만드는 `firebase.deploy.json`이 실제 있는 자산에만 건다. 검사 `scripts/check-hosting.mjs`(고치기 전 에뮬레이터 · 라이브 모두 실패 확인)를 CI와 배포 스모크에 넣었다.
-- `overrides`의 `@grpc/grpc-js`를 뺐다(firebase가 직접 `~1.14.7`을 요구, 설치 판 그대로).
-- `github-pages` 환경은 안 쓴다: Pages API 404(꺼짐), 마지막 배포 2026-09-08 `c66cc2e`, 9/9 Firebase 이전 뒤 워크플로 참조 0. 지우는 것은 대표님 말씀 뒤.
 
 ## 2026-12-20 — 종합감사 만점 복구 배포 · 복구 지점 `classcade-freeze-20261220-audited-100` (지시 Bumm 12/20, 팀장 경유)
 

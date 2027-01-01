@@ -42,6 +42,3 @@ jobs:
 
       - name: Build (compile check)
         run: npm run build
-
-      - name: Check hosting responses (emulator)
-        run: npm run hosting:test
