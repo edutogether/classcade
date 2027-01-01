@@ -1,6 +1,5 @@
 node_modules
 dist
-firebase.deploy.json
 .vite/
 *.local
 .DS_Store

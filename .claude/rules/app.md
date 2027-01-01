@@ -72,10 +72,6 @@ Chrome(Claude in Chrome)은 대표님 본인 계정이므로 ①대표님이 크
 
 - 🟡 **PC/모바일 화면의 시각 디자인(배치·색·간격·아트)을 임의로 바꾸지 않는다.** Bumm님이 직접 픽셀 단위로 다듬는 영역이다. 동작 버그와 접근성 결함은 정상적으로 고친다.
 
-## 호스팅 캐시 (2027-01-01)
-- 🟠 **`firebase.json`에 `/assets/**` 캐시 헤더를 다시 넣지 않는다.** Hosting은 404 응답에도 경로가 맞는 헤더를 붙인다(에뮬레이터 실측). 1년 캐시는 빌드가 만드는 `firebase.deploy.json`(`scripts/hosting-config.mjs`, 실제 있는 자산 이름만)이 걸고, 호스팅 배포는 `--config firebase.deploy.json`으로 한다 — 빠뜨리면 1년 캐시 없이 나간다.
-- `scripts/check-hosting.mjs`가 없는 자산 404 · 있는 자산 1년 캐시를 잰다(`npm run hosting:test`, 배포 뒤에는 라이브 주소로).
-
 ## 카카오톡 공유 카드
 - `index.html`의 og/twitter 태그는 Portal(`apps.ts`) 기준 문구·그림으로 통일한다(2026-09-10). 그림은 Portal(`edutogether.kr/assets/og/classcade.jpg`) 원본을 받아 `public/og.jpg`로 이 저장소 자체 도메인에서 배포한다 — Portal 쪽 배포가 막혀도 이 앱 카드는 영향받지 않게 하기 위해서다.
 - **포털이 카드 그림·문구를 바꾸면 여기도 같이 바꾼다.** `og:title` 규칙은 `{앱 이름} | {hook}` 형식으로 6개 앱이 동일하다.
@@ -101,7 +97,7 @@ Chrome(Claude in Chrome)은 대표님 본인 계정이므로 ①대표님이 크
 
 ## 자주 틀리는 것
 - 🟠 **«움직임 줄이기»(`prefers-reduced-motion`) 신호로 연출을 멈추지 않는다**(2026-11-11 Bumm님 결정, 여덟 앱 공통). 원격 접속 등으로 브라우저가 이 신호를 잘못 보고해도 앱은 늘 정상처럼 움직여야 한다 — 이 미디어 쿼리를 CSS·코드에 다시 넣지 않는다(`reducedMotion.test.ts`가 막는다). 애니메이션을 건드리는 확인은 Playwright `emulateMedia({ reducedMotion })`로 **reduce와 no-preference 둘 다**에서 `document.getAnimations()`가 running인지 본다.
-- 🟠 **Firebase CLI(`firebase-tools`)는 `package.json`·잠금 파일에 두지 않는다**(2026-11-01 Bumm님 결정, `_shared/CONVENTIONS.md` §3.7). `deploy.yml` 2곳과 `rules:test` · `hosting:test` 스크립트가 `npx --yes firebase-tools@16.0.1`로 정확한 판을 박아 부른다 — `@latest`·범위 지정 금지. 판을 올릴 때는 이 4곳의 번호를 사람이 같이 바꾼다(Dependabot이 추적하지 않는다). 이유: 이 CLI가 고친 판이 없는 옛 `minimatch`를 끌고 와 Dependabot 알림이 닫히지 않았고, `minimatch` 11로 덮으면 `fsAsync`·`superstatic`이 깨져 배포가 멈춘다.
+- 🟠 **Firebase CLI(`firebase-tools`)는 `package.json`·잠금 파일에 두지 않는다**(2026-11-01 Bumm님 결정, `_shared/CONVENTIONS.md` §3.7). `deploy.yml` 2곳과 `rules:test` 스크립트가 `npx --yes firebase-tools@16.0.1`로 정확한 판을 박아 부른다 — `@latest`·범위 지정 금지. 판을 올릴 때는 이 3곳의 번호를 사람이 같이 바꾼다(Dependabot이 추적하지 않는다). 이유: 이 CLI가 고친 판이 없는 옛 `minimatch`를 끌고 와 Dependabot 알림이 닫히지 않았고, `minimatch` 11로 덮으면 `fsAsync`·`superstatic`이 깨져 배포가 멈춘다.
 - 🟠 **배포가 필요한 push 전에 팀장에게 «배포 직전 한 줄»을 보내고, 팀장의 «승인» 답을 받은 뒤에 push한다**(2026-10-31 팀장 지시). 보내고 바로 push하지 않는다 — 화면 차이가 0이어도 같다. 답이 올 때까지 상관없는 일만 계속한다.
 
 
@@ -109,7 +105,7 @@ Chrome(Claude in Chrome)은 대표님 본인 계정이므로 ①대표님이 크
 - 🟡 **Sentry로 나가는 오류에는 페이지 주소의 `?…`·`#…`를 싣지 않는다**(2026-10-10): `errorReporting.ts`의 `beforeSend`·`beforeBreadcrumb`가 주소를 잘라 내고 `errorReporting.url.test.ts`가 지킨다. `dataCollection.urlQueryParams`만으로는 `request.url`의 쿼리가 안 빠진다.
 - 🟡 **`location`·`history`에 경로를 넣을 땐 `samePagePath()`를 거친다**(2026-10-10, `src/lib/pagePath.ts`) — 맨 앞이 `//`인 경로는 다른 사이트 주소로 읽힌다(운영 호스팅은 `//`를 `/`로 되돌려 보내 지금은 닿지 않지만 방어로 둔다).
 
-- 🟠 **`package.json`의 `overrides`(qs·basic-ftp·opentelemetry/core·chokidar·uuid·csv-parse)를 지우거나 낮추지 않는다**(2026-10-10). 배포되는 의존성의 `npm audit --omit=dev` 0건과 Dependabot 알림 0건이 이 고정에 기대고 있다(`basic-ftp`는 2026-10-31 기준 끌고 오는 패키지가 없어 비어 있지만 해가 없어 둔다. 개발 도구의 `glob`·`minimatch` 권고는 `firebase-tools`가 `glob ^10`·`minimatch ^3`을 쓰는 구조라 `eslint` 쪽 `minimatch ^11`만 고정했고 나머지는 상류가 고칠 때까지 남는다 — 전체를 올리면 `firebase deploy`의 API가 깨진다) — `firebase-tools`가 구버전 전이 의존성을 끌고 와서다. 이 값을 올리거나 `firebase`를 올릴 때는 `npm audit`·`npm run rules:test`·빌드를 같이 돌린다. `dependabot.yml`의 무시 규칙은 보안 업데이트까지 막으므로 `typescript` 메이저 하나만 남겨 두었다 — 새로 걸지 않는다. `grpc-js` 고정은 2027-01-01에 뺐다 — `@firebase/firestore` 4.21.0이 `~1.14.7`을 직접 요구해 고정(`^1.14.5`)이 하는 일이 없었다(뺀 뒤 1.14.7 그대로, `npm audit` 0건). `firebase`를 낮추면 다시 확인한다.
+- 🟠 **`package.json`의 `overrides`(grpc-js·qs·basic-ftp·opentelemetry/core·chokidar·uuid·csv-parse)를 지우거나 낮추지 않는다**(2026-10-10). 배포되는 의존성의 `npm audit --omit=dev` 0건과 Dependabot 알림 0건이 이 고정에 기대고 있다(`basic-ftp`는 2026-10-31 기준 끌고 오는 패키지가 없어 비어 있지만 해가 없어 둔다. 개발 도구의 `glob`·`minimatch` 권고는 `firebase-tools`가 `glob ^10`·`minimatch ^3`을 쓰는 구조라 `eslint` 쪽 `minimatch ^11`만 고정했고 나머지는 상류가 고칠 때까지 남는다 — 전체를 올리면 `firebase deploy`의 API가 깨진다) — `firebase`가 grpc-js를 낮은 버전으로 묶고 `firebase-tools`가 구버전 전이 의존성을 끌고 와서다. 이 값을 올리거나 `firebase`를 올릴 때는 `npm audit`·`npm run rules:test`·빌드를 같이 돌린다. `dependabot.yml`의 무시 규칙은 보안 업데이트까지 막으므로 `typescript` 메이저 하나만 남겨 두었다 — 새로 걸지 않는다. `firebase`는 13(2026-10-31 올림)이고 grpc-js를 여전히 낮은 버전으로 묶으므로 이 `overrides`가 필요하다.
 
 - 🟡 **파비콘 그림을 바꿀 때는 `index.html` 아이콘 링크의 `?v=`(날짜) 값도 같이 올린다**(2026-10-08). 주소가 같으면 브라우저가 `max-age=3600` 동안 옛 파일을 계속 쓰기 때문이다. 링크 문자열을 단언하는 검사는 없고 `deploy.yml`은 파일 존재만 본다.
 
