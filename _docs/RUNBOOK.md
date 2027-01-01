@@ -113,11 +113,11 @@
 - **순서**
   1. 동결 태그를 찍는다(§9) → **확인**: `git tag -l 'classcade-freeze-*'`에 보인다
   2. 가지를 따서 판을 올린다: `npm outdated` → 안정판만 `package.json`에 반영 → `npm install` → **확인**: `npm audit` 0건
-  3. 고정 판 4곳(`deploy.yml` 2곳 + `package.json`의 `rules:test` · `hosting:test`)의 `firebase-tools@<판>`, 워크플로의 SHA 고정 액션도 최신 정식판으로 맞춘다
+  3. 고정 판 3곳(`deploy.yml` 2곳 + `package.json`의 `rules:test`)의 `firebase-tools@<판>`, 워크플로의 SHA 고정 액션도 최신 정식판으로 맞춘다
   4. §2, §3을 돌린다 → **확인**: 전부 통과
   5. PR → CI(`pr-checks` test · CodeQL) 초록 → 병합 → §4의 4번 → §5의 2번
 - **끝나면 남길 것**: CHANGELOG에 전 → 후 판 목록, 올리지 못한 것과 이유 한 줄(예: typescript 7은 typescript-eslint peer 범위 때문에 6.0.3에서 멈춤)
-- **막히면**: Dependabot PR은 손으로 닫지 않는다 — 이 갱신에 흡수되면 GitHub가 닫는다. `overrides`는 지우거나 낮추지 않는다(R-16). 판이 지원되지 않으면 낮추지 말고 팀장에게 한 줄 보고한다
+- **막히면**: Dependabot PR은 손으로 닫지 않는다 — 이 갱신에 흡수되면 GitHub가 닫는다. `overrides`는 지우거나 낮추지 않는다. 판이 지원되지 않으면 낮추지 말고 팀장에게 한 줄 보고한다
 
 ## 9. 복구 지점(freeze 태그)
 

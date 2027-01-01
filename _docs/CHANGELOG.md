@@ -1,13 +1,5 @@
 # CHANGELOG
 
-## 2027-01-01 — 분기 감사(2026-12-31분): 의존성 갱신 · 문구 정정 (지시 팀장 경유)
-
-- 개발 도구 `minimatch`의 새 권고(12/30 · 12/31 공개)를 `overrides` 하한 11.0.31로 해소했다. 배포 의존성은 감사 전후 모두 0건이다. `@sentry/react` 11.30.0, `vite` 8.4.6, `typescript-eslint` 8.79.0, `@vitejs/plugin-react` 6.4.0, `globals` 17.15.1로 올렸다. TypeScript는 typescript-eslint peer 범위(`<6.1.0`) 때문에 6.0.3 유지.
-- 처리방침 3절의 경로 개수 표기(«두 가지» → «네 가지»)와 `deploy.yml`의 비밀 위치 주석을 실제에 맞췄다.
-- 없는 `/assets` 주소가 200 HTML + 1년 캐시로 답하던 것을 404 · `no-cache`로 고쳤다. 1년 캐시는 빌드가 만드는 `firebase.deploy.json`이 실제 있는 자산에만 건다. 검사 `scripts/check-hosting.mjs`(고치기 전 에뮬레이터 · 라이브 모두 실패 확인)를 CI와 배포 스모크에 넣었다.
-- `overrides`의 `@grpc/grpc-js`를 뺐다(firebase가 직접 `~1.14.7`을 요구, 설치 판 그대로).
-- `github-pages` 환경은 안 쓴다: Pages API 404(꺼짐), 마지막 배포 2026-09-08 `c66cc2e`, 9/9 Firebase 이전 뒤 워크플로 참조 0. 지우는 것은 대표님 말씀 뒤.
-
 ## 2026-12-20 — 종합감사 만점 복구 배포 · 복구 지점 `classcade-freeze-20261220-audited-100` (지시 Bumm 12/20, 팀장 경유)
 
 - work 가지(의존성 안정 최신판, setup-node 7.2.0, 주석 정정)를 PR #84로 병합 · 배포했다(04cfcc9). CI 전부 성공, 라이브 첫 화면과 연결 코드 제출 정상, 콘솔 오류 0. 점수 10/10. 봇 PR #75 · #77 · #83은 work에서 이미 올렸다고 적고 닫았다.

@@ -10,15 +10,14 @@
     "auth": { "port": 6305 },
     "functions": { "port": 6306 },
     "storage": { "port": 6307 },
-    "database": { "port": 6308 },
-    "hosting": { "port": 6309 }
+    "database": { "port": 6308 }
   },
   "hosting": {
     "public": "dist",
     "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
     "rewrites": [
       {
-        "source": "!/assets/**",
+        "source": "**",
         "destination": "/index.html"
       }
     ],
@@ -39,6 +38,10 @@
           },
           { "key": "Cache-Control", "value": "no-cache" }
         ]
+      },
+      {
+        "source": "/assets/**",
+        "headers": [{ "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }]
       },
       {
         "source": "/@(site.webmanifest|favicon.svg|favicon-32x32.png|favicon-emblem.png|apple-touch-icon.png)",
